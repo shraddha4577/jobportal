@@ -1,5 +1,5 @@
 const usermodel=require('../models/usermodel');
-const bcrypt=require('bcrypt');
+const bcrypt=require('bcryptjs');
 
 const register=async (req,res)=>{
    try {
@@ -62,7 +62,7 @@ const updateuser=async (req,res)=>{
         }
         return res.status(200).json({message:"user updated succesfully",user})
      } catch (error) {
-        console.log(error);n
+        console.log(error);
         return res.status(500).json({massege:'internal server error'});
      }
 }
